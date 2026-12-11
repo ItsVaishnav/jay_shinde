@@ -13,7 +13,7 @@ import {
 const emptySubscribe = () => () => {};
 
 /**
- * Hydration-safe theme switcher between light and dark modes.
+ * Hydration-safe Light / Dark theme toggle defaulting to Light mode.
  */
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -23,7 +23,7 @@ export function ThemeToggle() {
     () => false
   );
 
-  const isDark = mounted ? resolvedTheme === "dark" : true;
+  const isDark = mounted ? resolvedTheme === "dark" : false;
 
   return (
     <Tooltip>
@@ -35,15 +35,15 @@ export function ThemeToggle() {
             size="icon"
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             onClick={() => setTheme(isDark ? "light" : "dark")}
-            className="relative h-9 w-9 rounded-full border border-border/60 bg-background/60 backdrop-blur-sm transition-colors hover:bg-accent"
+            className="relative h-9 w-9 rounded-full border border-primary/30 bg-card/80 text-foreground shadow-xs backdrop-blur-sm transition-colors hover:border-primary/60 hover:bg-accent"
           />
         }
       >
-        <Sun className="h-4 w-4 scale-100 rotate-0 transition-transform duration-300 dark:scale-0 dark:-rotate-90" />
-        <Moon className="absolute h-4 w-4 scale-0 rotate-90 transition-transform duration-300 dark:scale-100 dark:rotate-0" />
+        <Sun className="h-4 w-4 scale-100 rotate-0 text-primary transition-transform duration-300 dark:scale-0 dark:-rotate-90" />
+        <Moon className="absolute h-4 w-4 scale-0 rotate-90 text-primary transition-transform duration-300 dark:scale-100 dark:rotate-0" />
       </TooltipTrigger>
       <TooltipContent side="bottom">
-        <span>{isDark ? "Light mode" : "Dark mode"}</span>
+        <span>{isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}</span>
       </TooltipContent>
     </Tooltip>
   );

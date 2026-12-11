@@ -7,6 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
   --color-gold-muted: var(--gold-muted);
@@ -37,11 +38,39 @@
   --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-:root,
+/* Default: Warm Editorial Ivory & Burnished Gold Light Theme */
+:root {
+  --background: #faf8f4;
+  --foreground: #121216;
+  --surface: #f2ede3;
+  --card: #ffffff;
+  --card-foreground: #121216;
+  --popover: #ffffff;
+  --popover-foreground: #121216;
+  --primary: #b5891b;
+  --primary-foreground: #ffffff;
+  --secondary: #f3efe6;
+  --secondary-foreground: #18181b;
+  --muted: #f1ede4;
+  --muted-foreground: #52525b;
+  --accent: #f6eedb;
+  --accent-foreground: #8a640c;
+  --destructive: #dc2626;
+  --border: rgba(181, 137, 27, 0.22);
+  --input: rgba(18, 18, 22, 0.14);
+  --ring: #b5891b;
+  --gold: #b5891b;
+  --gold-light: #d4af37;
+  --gold-muted: rgba(181, 137, 27, 0.12);
+  --radius: 0.75rem;
+}
+
+/* Optional Toggle: Obsidian Black & Champagne Gold Dark Theme */
 .dark {
   --background: #060608;
   --foreground: #fafafa;
-  --card: #0d0d11;
+  --surface: #0a0a0e;
+  --card: #0e0e13;
   --card-foreground: #fafafa;
   --popover: #101015;
   --popover-foreground: #fafafa;
@@ -54,13 +83,12 @@
   --accent: #1b1812;
   --accent-foreground: #f5d77a;
   --destructive: #ef4444;
-  --border: rgba(212, 175, 55, 0.16);
-  --input: rgba(255, 255, 255, 0.1);
+  --border: rgba(212, 175, 55, 0.18);
+  --input: rgba(255, 255, 255, 0.12);
   --ring: #d4af37;
   --gold: #d4af37;
   --gold-light: #f3d478;
   --gold-muted: rgba(212, 175, 55, 0.14);
-  --radius: 0.75rem;
 }
 
 @layer base {
@@ -68,24 +96,35 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground selection:bg-primary/30 selection:text-foreground;
+    @apply bg-background text-foreground selection:bg-primary/20 selection:text-foreground;
   }
   html {
     @apply font-sans;
-    color-scheme: dark;
   }
 }
 
-/* Gold metallic gradient text utility */
+/* Gold metallic gradient text utility (calibrated for light & dark contrast) */
 .text-gold-gradient {
-  background: linear-gradient(135deg, #fff5d1 0%, #e5c158 42%, #c59b27 100%);
+  background: linear-gradient(135deg, #8c6509 0%, #c69725 48%, #9d710c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Subtle cinematic grain overlay */
+.dark .text-gold-gradient {
+  background: linear-gradient(135deg, #fff5d1 0%, #e5c158 45%, #c59b27 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle architectural dot grain */
 .cinema-grain {
+  background-image: radial-gradient(rgba(181, 137, 27, 0.14) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.dark .cinema-grain {
   background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
   background-size: 24px 24px;
 }

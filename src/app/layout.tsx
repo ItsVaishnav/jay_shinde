@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans, Syne } from "next/font/google";
 import { AppProviders } from "@/components/providers/app-providers";
-import { ScrollProgressBar } from "@/components/motion/motion-primitives";
+import {
+  ScrollProgressBar,
+  ScrollToTopButton,
+} from "@/components/motion/motion-primitives";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -49,17 +52,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className="dark"
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${jakarta.variable} ${syne.variable} ${jetbrains.variable} min-h-full flex flex-col bg-background font-sans text-foreground antialiased`}
       >
         <AppProviders>
-          <ScrollProgressBar className="from-amber-200 via-primary to-amber-600" />
+          <ScrollProgressBar className="from-amber-400 via-primary to-amber-600" />
           {children}
+          <ScrollToTopButton />
         </AppProviders>
       </body>
     </html>

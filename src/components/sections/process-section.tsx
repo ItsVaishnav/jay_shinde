@@ -38,7 +38,7 @@ export function ProcessSection() {
         <p className="font-mono text-xs font-medium tracking-[0.2em] text-primary uppercase">
           03 // Complete Video Production Process
         </p>
-        <h2 className="mt-2 font-[family-name:var(--font-syne)] text-3xl font-bold tracking-tight text-white sm:text-5xl">
+        <h2 className="mt-2 font-[family-name:var(--font-syne)] text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
           FROM IDEA TO{" "}
           <span className="text-gold-gradient">FINAL PRODUCTION</span>
         </h2>
@@ -50,18 +50,18 @@ export function ProcessSection() {
           return (
             <StaggerItem key={item.step}>
               <HoverCardLift className="h-full">
-                <div className="relative flex h-full flex-col justify-between rounded-2xl border border-primary/20 bg-card/80 p-6 transition-colors hover:border-primary/55">
+                <div className="relative flex h-full flex-col justify-between rounded-2xl border border-primary/20 bg-card p-6 shadow-xs transition-colors hover:border-primary/55">
                   <div>
                     <div className="flex items-center justify-between">
                       <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary/35 bg-primary/10 text-primary">
                         <Icon className="h-5 w-5" />
                       </span>
-                      <span className="font-[family-name:var(--font-syne)] text-2xl font-extrabold text-primary/35">
+                      <span className="font-[family-name:var(--font-syne)] text-2xl font-extrabold text-primary/40">
                         {item.step}
                       </span>
                     </div>
 
-                    <h3 className="mt-5 text-base font-semibold text-white">
+                    <h3 className="mt-5 text-base font-semibold text-foreground">
                       {item.title}
                     </h3>
                     <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
@@ -79,8 +79,8 @@ export function ProcessSection() {
 
       {/* Highlight Quote */}
       <FadeIn delay={0.15} className="mt-12">
-        <div className="relative overflow-hidden rounded-2xl border border-primary/35 bg-gradient-to-r from-primary/15 via-card to-primary/10 px-6 py-7 text-center sm:px-10">
-          <p className="mx-auto max-w-3xl text-base font-medium text-white sm:text-lg">
+        <div className="relative overflow-hidden rounded-2xl border border-primary/35 bg-gradient-to-r from-primary/15 via-card to-primary/10 px-6 py-7 text-center shadow-xs sm:px-10">
+          <p className="mx-auto max-w-3xl text-base font-medium text-foreground sm:text-lg">
             &ldquo;I handle the complete creative process, from concept
             development and professional video shooting to cinematic editing and
             final delivery.&rdquo;

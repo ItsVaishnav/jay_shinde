@@ -4,7 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Film, Menu, X } from "lucide-react";
+import { useSmoothScroll } from "@/components/providers/app-providers";
 import { buttonVariants } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { CREATOR_PROFILE } from "@/data/portfolio-data";
 import { cn } from "@/lib/utils";
 
@@ -18,23 +20,27 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollTo } = useSmoothScroll();
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-primary/15 bg-background/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 w-full border-b border-primary/15 bg-background/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           className="group flex items-center gap-3"
-          onClick={() => setMobileOpen(false)}
+          onClick={() => {
+            setMobileOpen(false);
+            scrollTo(0);
+          }}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/40 bg-primary/10 text-primary shadow-[0_0_20px_-6px_rgba(212,175,55,0.5)] transition-transform duration-300 group-hover:scale-105">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/35 bg-primary/10 text-primary shadow-xs transition-transform duration-300 group-hover:scale-105">
             <Film className="h-4 w-4" />
           </span>
           <div className="flex flex-col leading-none">
             <span className="font-[family-name:var(--font-syne)] text-sm font-bold tracking-[0.14em] text-foreground sm:text-base">
               {CREATOR_PROFILE.name}
             </span>
-            <span className="font-mono text-[10px] tracking-widest text-primary/80 uppercase">
+            <span className="font-mono text-[10px] tracking-widest text-primary uppercase">
               {CREATOR_PROFILE.handle}
             </span>
           </div>
@@ -56,11 +62,13 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2.5">
+          <ThemeToggle />
+
           <a
             href="#contact"
             className={cn(
               buttonVariants({ size: "sm" }),
-              "hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-[#e8c660] via-[#d4af37] to-[#b89021] px-4 font-semibold text-black shadow-[0_0_24px_-6px_rgba(212,175,55,0.65)] transition-all hover:brightness-110 sm:inline-flex"
+              "hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-[#e8c660] via-[#d4af37] to-[#b89021] px-4 font-semibold text-black shadow-sm transition-all hover:brightness-105 sm:inline-flex"
             )}
           >
             <span>Let&apos;s Collaborate</span>
