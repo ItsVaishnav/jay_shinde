@@ -10,8 +10,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import {
-  FadeIn,
   HoverCardLift,
+  ScrollScaleReveal,
+  ScrollSectionHeader,
   StaggerContainer,
   StaggerItem,
 } from "@/components/motion/motion-primitives";
@@ -32,28 +33,30 @@ export function ProcessSection() {
   return (
     <section
       id="process"
-      className="mx-auto max-w-7xl scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28 lg:px-8"
+      className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
     >
-      <FadeIn className="mx-auto max-w-3xl text-center">
-        <p className="font-mono text-xs font-medium tracking-[0.2em] text-primary uppercase">
-          03 // Complete Video Production Process
-        </p>
-        <h2 className="mt-2 font-[family-name:var(--font-syne)] text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
-          FROM IDEA TO{" "}
-          <span className="text-gold-gradient">FINAL PRODUCTION</span>
-        </h2>
-      </FadeIn>
+      <ScrollSectionHeader
+        align="center"
+        eyebrow="03 // Complete Video Production Process"
+        title={
+          <>
+            FROM IDEA TO{" "}
+            <span className="text-gold-gradient">FINAL PRODUCTION</span>
+          </>
+        }
+        className="max-w-3xl"
+      />
 
-      <StaggerContainer className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <StaggerContainer className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
         {PRODUCTION_PROCESS.map((item, idx) => {
           const Icon = STEP_ICONS[idx] ?? Lightbulb;
           return (
             <StaggerItem key={item.step}>
               <HoverCardLift className="h-full">
-                <div className="relative flex h-full flex-col justify-between rounded-2xl border border-primary/20 bg-card p-6 shadow-xs transition-colors hover:border-primary/55">
+                <div className="relative flex h-full flex-col justify-between rounded-2xl border border-primary/20 bg-card p-5 shadow-xs transition-colors hover:border-primary/55 sm:p-6">
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary/35 bg-primary/10 text-primary">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/35 bg-primary/10 text-primary sm:h-11 sm:w-11">
                         <Icon className="h-5 w-5" />
                       </span>
                       <span className="font-[family-name:var(--font-syne)] text-2xl font-extrabold text-primary/40">
@@ -61,7 +64,7 @@ export function ProcessSection() {
                       </span>
                     </div>
 
-                    <h3 className="mt-5 text-base font-semibold text-foreground">
+                    <h3 className="mt-4 text-base font-semibold text-foreground sm:mt-5">
                       {item.title}
                     </h3>
                     <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
@@ -77,16 +80,16 @@ export function ProcessSection() {
         })}
       </StaggerContainer>
 
-      {/* Highlight Quote */}
-      <FadeIn delay={0.15} className="mt-12">
-        <div className="relative overflow-hidden rounded-2xl border border-primary/35 bg-gradient-to-r from-primary/15 via-card to-primary/10 px-6 py-7 text-center shadow-xs sm:px-10">
-          <p className="mx-auto max-w-3xl text-base font-medium text-foreground sm:text-lg">
+      {/* Scroll-Scrubbed Highlight Quote */}
+      <ScrollScaleReveal className="mt-10 sm:mt-12">
+        <div className="relative overflow-hidden rounded-2xl border border-primary/35 bg-gradient-to-r from-primary/15 via-card to-primary/10 px-5 py-6 text-center shadow-xs sm:px-10 sm:py-7">
+          <p className="mx-auto max-w-3xl text-sm font-medium text-foreground sm:text-lg">
             &ldquo;I handle the complete creative process, from concept
             development and professional video shooting to cinematic editing and
             final delivery.&rdquo;
           </p>
         </div>
-      </FadeIn>
+      </ScrollScaleReveal>
     </section>
   );
 }

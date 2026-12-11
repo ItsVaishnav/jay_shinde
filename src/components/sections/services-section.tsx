@@ -7,6 +7,7 @@ import {
   Camera,
   Check,
   Film,
+  Globe,
   Megaphone,
   Palette,
   Smartphone,
@@ -20,6 +21,7 @@ import {
   FadeIn,
   HoverCardLift,
   MOTION_EASE,
+  ScrollSectionHeader,
 } from "@/components/motion/motion-primitives";
 import {
   SERVICE_CATEGORIES,
@@ -35,6 +37,7 @@ const SERVICE_ICONS: Record<string, LucideIcon> = {
   "business-promotions": Store,
   "digital-app-promotions": Smartphone,
   "influencer-marketing": Megaphone,
+  "website-solutions": Globe,
 };
 
 export function ServicesSection() {
@@ -48,61 +51,63 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="scroll-mt-20 border-y border-primary/15 bg-surface py-20 sm:py-28"
+      className="scroll-mt-20 border-y border-primary/15 bg-surface py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <FadeIn className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs font-medium tracking-[0.2em] text-primary uppercase">
-              02 // My Services
-            </p>
-            <h2 className="mt-2 font-[family-name:var(--font-syne)] text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Full-Spectrum{" "}
-              <span className="text-gold-gradient">Creative &amp; Production</span>{" "}
-              Services
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Everything brands, clothing stores, local shops, and mobile apps
-              need — from shoot day to scroll-stopping campaign launch.
-            </p>
-          </div>
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <ScrollSectionHeader
+            eyebrow="02 // My Services"
+            title={
+              <>
+                Full-Spectrum{" "}
+                <span className="text-gold-gradient">
+                  Creative, Production &amp; Web
+                </span>{" "}
+                Services
+              </>
+            }
+            subtitle="Everything brands, clothing stores, local shops, and mobile apps need — from shoot day and reels to portfolio & business websites."
+            className="max-w-2xl"
+          />
 
-          {/* Interactive Pillar Filter */}
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setSelectedId("all")}
-              className={cn(
-                "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all",
-                selectedId === "all"
-                  ? "border-primary bg-primary font-semibold text-primary-foreground shadow-xs"
-                  : "border-primary/25 bg-card text-muted-foreground hover:border-primary/60 hover:text-foreground"
-              )}
-            >
-              All 7 Services
-            </button>
-            {SERVICE_CATEGORIES.map((service) => (
+          {/* Mobile horizontal snap-scrollable filter rail; wraps cleanly on sm+ */}
+          <FadeIn delay={0.06} className="w-full lg:w-auto">
+            <div className="no-scrollbar -mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
               <button
-                key={service.id}
                 type="button"
-                onClick={() => setSelectedId(service.id)}
+                onClick={() => setSelectedId("all")}
                 className={cn(
-                  "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all",
-                  selectedId === service.id
+                  "min-h-[38px] shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-all",
+                  selectedId === "all"
                     ? "border-primary bg-primary font-semibold text-primary-foreground shadow-xs"
                     : "border-primary/25 bg-card text-muted-foreground hover:border-primary/60 hover:text-foreground"
                 )}
               >
-                {service.code}. {service.title.split(" & ")[0]}
+                All 8 Services
               </button>
-            ))}
-          </div>
-        </FadeIn>
+              {SERVICE_CATEGORIES.map((service) => (
+                <button
+                  key={service.id}
+                  type="button"
+                  onClick={() => setSelectedId(service.id)}
+                  className={cn(
+                    "min-h-[38px] shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-all",
+                    selectedId === service.id
+                      ? "border-primary bg-primary font-semibold text-primary-foreground shadow-xs"
+                      : "border-primary/25 bg-card text-muted-foreground hover:border-primary/60 hover:text-foreground"
+                  )}
+                >
+                  {service.code}. {service.title.split(" & ")[0]}
+                </button>
+              ))}
+            </div>
+          </FadeIn>
+        </div>
 
         <motion.div
           layout
           transition={{ duration: 0.3, ease: MOTION_EASE }}
-          className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+          className="mt-10 grid gap-5 sm:mt-12 sm:gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           {visibleServices.map((service, index) => {
             const Icon = SERVICE_ICONS[service.id] ?? Sparkles;
@@ -118,7 +123,7 @@ export function ServicesSection() {
                 <HoverCardLift className="h-full">
                   <Card className="group flex h-full flex-col overflow-hidden border-primary/20 bg-card shadow-xs transition-colors hover:border-primary/55">
                     {/* Visual Banner Header */}
-                    <div className="relative h-36 w-full overflow-hidden border-b border-primary/15 bg-black">
+                    <div className="relative h-32 w-full overflow-hidden border-b border-primary/15 bg-black sm:h-36">
                       <Image
                         src={service.image}
                         alt={service.title}
@@ -128,11 +133,11 @@ export function ServicesSection() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/25" />
 
-                      <div className="absolute top-4 right-4 left-4 flex items-center justify-between">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#d4af37]/50 bg-black/75 text-[#f3d478] backdrop-blur-md">
+                      <div className="absolute top-3.5 right-3.5 left-3.5 flex items-center justify-between sm:top-4 sm:right-4 sm:left-4">
+                        <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#d4af37]/50 bg-black/75 text-[#f3d478] backdrop-blur-md sm:h-10 sm:w-10">
                           <Icon className="h-4 w-4" />
                         </span>
-                        <Badge className="border-[#d4af37]/40 bg-black/75 font-mono text-[11px] text-[#f3d478] backdrop-blur-md">
+                        <Badge className="border-[#d4af37]/40 bg-black/75 font-mono text-[10px] text-[#f3d478] backdrop-blur-md sm:text-[11px]">
                           SERVICE {service.code}
                         </Badge>
                       </div>

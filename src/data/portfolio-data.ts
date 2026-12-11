@@ -7,22 +7,22 @@ export const CREATOR_PROFILE = {
   name: "JAY SHINDE",
   handle: "@jayshinde_001",
   roleTitle:
-    "Cinematographer | Videographer | Video Editor | Graphic Designer | Content Creator | Digital Promoter",
+    "Cinematographer | Videographer | Video Editor | Graphic Designer | Content Creator | Digital Promoter | Web Solutions",
   positioning:
-    "Full-Service Creative Digital Creator & Video Production Specialist",
+    "Full-Service Creative Digital Creator, Video Production & Web Solutions",
   tagline: "Turning Ideas Into Creative Visual Experiences!",
   footerTagline: "Creativity Meets Strategy.",
   heroVideoUrl: "" as string, // Optional: drop a file at /public/videos/hero-reel.mp4 and set "/videos/hero-reel.mp4"
   introParagraphs: [
-    "I am a passionate Creative Digital Creator with 6+ years of video editing experience. I specialize in cinematic video shooting, professional videography, video editing, graphic designing, content creation, and promotional campaigns for brands, businesses, shops, and mobile applications.",
-    "I create cinematic visuals, professional promotional videos, engaging Instagram Reels, creative graphics, and digital marketing content.",
-    "I have built an Instagram audience of 18K+ followers and help businesses grow their digital presence through creative content and effective promotions.",
+    "I am a passionate Creative Digital Creator with 6+ years of video editing experience. I specialize in cinematic video shooting, professional videography, video editing, graphic designing, content creation, promotional campaigns, and modern website solutions for brands, businesses, shops, and mobile applications.",
+    "I create cinematic visuals, professional promotional videos, engaging Instagram Reels, creative graphics, digital marketing content, and custom portfolio & business websites.",
+    "I have built an Instagram audience of 18K+ followers and help businesses grow their digital presence through creative content, high-converting web experiences, and effective promotions.",
   ],
   contact: {
     whatsappNumber: "8767414205",
     whatsappDisplay: "+91 87674 14205",
     whatsappUrl:
-      "https://wa.me/918767414205?text=Hi%20Jay%2C%20I%20would%20like%20to%20collaborate%20on%20a%20creative%20project.",
+      "https://wa.me/918767414205?text=Hi%20Jay%2C%20I%20would%20like%20to%20collaborate%20on%20a%20creative%20or%20website%20project.",
     email: "jay47392@gmail.com",
     emailUrl: "mailto:jay47392@gmail.com",
     instagramUrl:
@@ -40,12 +40,23 @@ export const CREATOR_PROFILE = {
   },
 } as const;
 
+export const MARQUEE_ITEMS = [
+  "CINEMATOGRAPHY",
+  "VIDEO EDITING",
+  "INSTAGRAM REELS",
+  "GRAPHIC DESIGNING",
+  "BRAND PROMOTIONS",
+  "PORTFOLIO WEBSITES",
+  "BUSINESS WEB SOLUTIONS",
+  "APP PROMOTIONS",
+] as const;
+
 export const ABOUT_PARAGRAPHS = [
-  "I am a multi-skilled Digital Creator with expertise in cinematography, professional video shooting, videography, video editing, graphic designing, content creation, social media management, and digital promotions.",
+  "I am a multi-skilled Digital Creator with expertise in cinematography, professional video shooting, videography, video editing, graphic designing, content creation, social media management, digital promotions, and modern website solutions.",
   "I have 6+ years of experience in mobile video editing and can recreate different editing styles, transitions, effects, and professional video concepts.",
   "I also shoot cinematic videos and promotional content for different types of businesses, brands, shops, products, and digital platforms.",
   "From creative planning and video shooting to editing, color grading, and final delivery, I can handle the complete creative production process.",
-  "I create promotional content for clothing stores, retail shops, local businesses, products, brands, and mobile applications.",
+  "Beyond video and social content, we also design and build responsive Portfolio Websites and Business Website Solutions so creators, shops, and brands have a complete online home.",
   "Currently pursuing an MBA, combining creativity with business knowledge and marketing skills.",
   "My goal is to help businesses and brands build their identity and connect with their audience through creative storytelling.",
 ] as const;
@@ -191,6 +202,24 @@ export const SERVICE_CATEGORIES: readonly ServiceCategory[] = [
       "Business Collaborations",
     ],
   },
+  {
+    code: "H",
+    id: "website-solutions",
+    title: "Portfolio & Other Website Solutions",
+    subtitle:
+      "Modern, responsive websites crafted to showcase creators, shops, and businesses online.",
+    image: CREATOR_PROFILE.photos.mountainClouds,
+    items: [
+      "Personal Portfolio Websites",
+      "Creator & Influencer Showcase Sites",
+      "Business & Retail Shop Websites",
+      "Clothing Brand & Product Landing Pages",
+      "Startup & Agency Websites",
+      "Mobile-First Responsive UI/UX",
+      "Interactive Animations & Smooth Scrolling",
+      "WhatsApp & Lead Form Integration",
+    ],
+  },
 ] as const;
 
 export interface ProductionStep {
@@ -264,10 +293,10 @@ export const ACHIEVEMENTS_COUNTERS: readonly AchievementStat[] = [
     detail: "Mastery of mobile editing, transitions, pacing, and creative concepts",
   },
   {
-    value: 7,
+    value: 8,
     suffix: " Pillars",
-    label: "Creative Disciplines",
-    detail: "Cinematography, videography, editing, design, content, and promotions",
+    label: "Creative & Web Solutions",
+    detail: "Cinematography, editing, design, content, promotions & websites",
   },
   {
     value: 8,
@@ -285,6 +314,7 @@ export const ACHIEVEMENT_BADGES = [
   "Video Editing & Graphic Designing",
   "Business & Shop Promotions",
   "App Promotion Experience",
+  "Portfolio & Business Website Solutions",
   "Personal & Team Instagram Content Creation",
 ] as const;
 
@@ -332,10 +362,10 @@ export const EXPERIENCE_TIMELINE: readonly ExperienceItem[] = [
       "Associated with Mess Club as a Brand Ambassador, representing the brand across creative content and promotional activities.",
   },
   {
-    role: "Video Production Specialist",
-    highlight: "Complete Production Workflow",
+    role: "Video Production & Web Solutions",
+    highlight: "Complete Digital Presence",
     description:
-      "Hands-on experience managing concept planning, shooting, cinematography, editing, grading, and final delivery.",
+      "Managing end-to-end video production alongside Portfolio Websites and Other Website Solutions for creators and businesses.",
   },
   {
     role: "Social Media Creator",
@@ -359,6 +389,8 @@ export const PORTFOLIO_CATEGORIES = [
   "Brand Collaborations",
   "Content Creation",
   "Commercial Advertisements",
+  "Portfolio Websites",
+  "Website Solutions",
 ] as const;
 
 export type PortfolioCategory = (typeof PORTFOLIO_CATEGORIES)[number];
@@ -411,7 +443,11 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     id: "slot-clothing-promo",
     title: "Clothing Store Promotional Shoot — Showcase Slot",
     category: "Clothing Store Promotions",
-    tags: ["Clothing Store Promotions", "Shop Promotions", "Commercial Advertisements"],
+    tags: [
+      "Clothing Store Promotions",
+      "Shop Promotions",
+      "Commercial Advertisements",
+    ],
     shortDescription:
       "Placeholder project slot for a fashion & apparel store promo reel highlighting outfits, styling, and store ambiance.",
     thumbnail: CREATOR_PROFILE.photos.streetAction,
@@ -424,7 +460,11 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     id: "slot-shop-promo",
     title: "Retail & Local Business Promo — Showcase Slot",
     category: "Shop Promotions",
-    tags: ["Shop Promotions", "Professional Video Shooting", "Commercial Advertisements"],
+    tags: [
+      "Shop Promotions",
+      "Professional Video Shooting",
+      "Commercial Advertisements",
+    ],
     shortDescription:
       "Placeholder project slot for a retail showroom or cafe promotional video built to attract local customers.",
     thumbnail: CREATOR_PROFILE.photos.outdoorSeated,
@@ -485,6 +525,19 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     deliverables: ["Creative Concept", "Reel Production", "Audience Reach"],
     isPlaceholder: true,
   },
+  {
+    id: "slot-website-solutions",
+    title: "Portfolio & Business Website — Showcase Slot",
+    category: "Portfolio Websites",
+    tags: ["Portfolio Websites", "Website Solutions"],
+    shortDescription:
+      "Placeholder project slot for responsive portfolio websites, business landing pages, and brand web solutions with smooth scrolling.",
+    thumbnail: CREATOR_PROFILE.photos.candidPortrait,
+    aspectRatio: "16:9",
+    videoUrl: "",
+    deliverables: ["Responsive UI/UX", "Smooth Scroll & Motion", "Lead Capture"],
+    isPlaceholder: true,
+  },
 ] as const;
 
 export const WHY_CHOOSE_ME = [
@@ -497,6 +550,7 @@ export const WHY_CHOOSE_ME = [
   "Graphic Designing Skills",
   "Business Promotion Experience",
   "18K+ Instagram Audience",
+  "Portfolio Websites & Web Solutions",
   "Multiple Creative Skills Under One Roof",
   "Understanding of Marketing and Business Through MBA Studies",
 ] as const;
@@ -514,4 +568,6 @@ export const COLLABORATION_SERVICES = [
   "Video Editing Projects",
   "Graphic Designing Projects",
   "Complete Video Production",
+  "Portfolio Website Development",
+  "Business & Other Website Solutions",
 ] as const;

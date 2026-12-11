@@ -7,6 +7,7 @@ import {
   Camera,
   CheckCircle2,
   Clapperboard,
+  Globe,
   GraduationCap,
   Handshake,
   Layers,
@@ -38,6 +39,8 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   FadeIn,
   HoverCardLift,
+  ScrollScaleReveal,
+  ScrollSectionHeader,
   StaggerContainer,
   StaggerItem,
 } from "@/components/motion/motion-primitives";
@@ -58,6 +61,7 @@ const WHY_ICONS: readonly LucideIcon[] = [
   Palette,
   Store,
   Users,
+  Globe,
   Layers,
   GraduationCap,
 ];
@@ -144,29 +148,30 @@ export function CollaborationAndContactSection() {
   return (
     <>
       {/* 8. WHY CHOOSE ME? */}
-      <section className="border-t border-primary/15 bg-surface py-20 sm:py-28">
+      <section className="border-t border-primary/15 bg-surface py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeIn className="max-w-2xl">
-            <p className="font-mono text-xs font-medium tracking-[0.2em] text-primary uppercase">
-              07 // Why Choose Me
-            </p>
-            <h2 className="mt-2 font-[family-name:var(--font-syne)] text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Everything Your Brand Needs{" "}
-              <span className="text-gold-gradient">Under One Roof</span>
-            </h2>
-          </FadeIn>
+          <ScrollSectionHeader
+            eyebrow="07 // Why Choose Me"
+            title={
+              <>
+                Everything Your Brand Needs{" "}
+                <span className="text-gold-gradient">Under One Roof</span>
+              </>
+            }
+            className="max-w-2xl"
+          />
 
-          <StaggerContainer className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerContainer className="mt-8 grid gap-3.5 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {WHY_CHOOSE_ME.map((reason, idx) => {
               const Icon = WHY_ICONS[idx] ?? Sparkles;
               return (
                 <StaggerItem key={reason}>
                   <HoverCardLift className="h-full">
-                    <div className="flex h-full items-center gap-4 rounded-2xl border border-primary/20 bg-card p-5 shadow-xs transition-colors hover:border-primary/55">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/35 bg-primary/10 text-primary">
+                    <div className="flex h-full items-center gap-3.5 rounded-2xl border border-primary/20 bg-card p-4 shadow-xs transition-colors hover:border-primary/55 sm:gap-4 sm:p-5">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/35 bg-primary/10 text-primary sm:h-11 sm:w-11">
                         <Icon className="h-5 w-5" />
                       </span>
-                      <p className="text-sm font-medium text-foreground">
+                      <p className="text-xs font-medium text-foreground sm:text-sm">
                         {reason}
                       </p>
                     </div>
@@ -179,22 +184,22 @@ export function CollaborationAndContactSection() {
       </section>
 
       {/* 9. BRAND COLLABORATION SECTION */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <FadeIn>
-          <div className="relative overflow-hidden rounded-3xl border border-primary/35 bg-gradient-to-br from-[#fbf5e6] via-card to-[#f4ead2] p-8 shadow-sm sm:p-12 lg:p-16 dark:from-[#141109] dark:via-[#0c0c10] dark:to-[#08080b]">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <ScrollScaleReveal>
+          <div className="relative overflow-hidden rounded-3xl border border-primary/35 bg-gradient-to-br from-[#fbf5e6] via-card to-[#f4ead2] p-6 shadow-sm sm:p-12 lg:p-16 dark:from-[#141109] dark:via-[#0c0c10] dark:to-[#08080b]">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.22)_0%,transparent_70%)] blur-2xl"
             />
 
-            <div className="relative grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
               <div className="lg:col-span-7">
                 <div className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/10 px-3.5 py-1 text-xs font-medium text-primary">
                   <Handshake className="h-3.5 w-3.5" />
-                  <span>Brand Collaborations &amp; Paid Campaigns</span>
+                  <span>Brand Collaborations, Video &amp; Web Solutions</span>
                 </div>
 
-                <h2 className="mt-4 font-[family-name:var(--font-syne)] text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+                <h2 className="mt-4 font-[family-name:var(--font-syne)] text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
                   Let&apos;s Build Something{" "}
                   <span className="text-gold-gradient">Amazing Together!</span>
                 </h2>
@@ -202,18 +207,22 @@ export function CollaborationAndContactSection() {
                 <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
                   I collaborate with brands, businesses, clothing stores, shops,
                   startups, and digital platforms to create engaging promotional
-                  content, cinematic videos, professional shoots, and effective
-                  digital promotions.
+                  content, cinematic videos, professional shoots, effective
+                  digital promotions, as well as{" "}
+                  <span className="font-semibold text-foreground">
+                    Portfolio Websites and Other Website Solutions
+                  </span>
+                  .
                 </p>
 
-                <div className="mt-7 flex flex-wrap gap-3.5">
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-3.5">
                   <a
                     href={CREATOR_PROFILE.contact.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={cn(
                       buttonVariants({ size: "lg" }),
-                      "inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#f0d170] to-[#d4af37] px-6 font-semibold text-black shadow-sm"
+                      "inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#f0d170] to-[#d4af37] px-6 font-semibold text-black shadow-sm sm:w-auto"
                     )}
                   >
                     <MessageCircle className="h-4 w-4" />
@@ -224,7 +233,7 @@ export function CollaborationAndContactSection() {
                     href="#contact"
                     className={cn(
                       buttonVariants({ variant: "outline", size: "lg" }),
-                      "inline-flex items-center gap-2 rounded-full border-primary/40 bg-card/80 px-6 text-foreground hover:border-primary hover:text-primary"
+                      "inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border-primary/40 bg-card/80 px-6 text-foreground hover:border-primary hover:text-primary sm:w-auto"
                     )}
                   >
                     <span>Send Project Brief</span>
@@ -242,7 +251,7 @@ export function CollaborationAndContactSection() {
                     <Badge
                       key={service}
                       variant="outline"
-                      className="rounded-full border-primary/30 bg-card/80 px-3 py-1.5 text-xs font-medium text-foreground"
+                      className="rounded-full border-primary/30 bg-card/85 px-3 py-1.5 text-xs font-medium text-foreground"
                     >
                       {service}
                     </Badge>
@@ -251,53 +260,51 @@ export function CollaborationAndContactSection() {
               </div>
             </div>
           </div>
-        </FadeIn>
+        </ScrollScaleReveal>
       </section>
 
       {/* 10. CONTACT ME */}
       <section
         id="contact"
-        className="scroll-mt-20 border-t border-primary/15 bg-surface py-20 sm:py-28"
+        className="scroll-mt-20 border-t border-primary/15 bg-surface py-16 sm:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeIn className="max-w-2xl">
-            <p className="font-mono text-xs font-medium tracking-[0.2em] text-primary uppercase">
-              08 // Contact Me
-            </p>
-            <h2 className="mt-2 font-[family-name:var(--font-syne)] text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Start a Project or{" "}
-              <span className="text-gold-gradient">Book a Shoot</span>
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Share your requirements below or connect directly on WhatsApp,
-              Instagram, Facebook, or Email.
-            </p>
-          </FadeIn>
+          <ScrollSectionHeader
+            eyebrow="08 // Contact Me"
+            title={
+              <>
+                Start a Project, Shoot or{" "}
+                <span className="text-gold-gradient">Website Build</span>
+              </>
+            }
+            subtitle="Share your requirements below or connect directly on WhatsApp, Instagram, Facebook, or Email."
+            className="max-w-2xl"
+          />
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-12">
+          <div className="mt-10 grid gap-8 lg:mt-12 lg:grid-cols-12">
             {/* Left: Direct Contact Channels */}
-            <div className="space-y-4 lg:col-span-5">
+            <div className="grid gap-3.5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:gap-4">
               <FadeIn>
                 <a
                   href={CREATOR_PROFILE.contact.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between rounded-2xl border border-primary/30 bg-card p-5 shadow-xs transition-all hover:border-primary hover:bg-primary/5"
+                  className="group flex min-h-[76px] items-center justify-between rounded-2xl border border-primary/30 bg-card p-4 shadow-xs transition-all hover:border-primary hover:bg-primary/5 sm:p-5"
                 >
-                  <div className="flex items-center gap-4">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-primary/35 bg-primary/15 text-primary">
+                  <div className="flex items-center gap-3.5 sm:gap-4">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/35 bg-primary/15 text-primary sm:h-12 sm:w-12">
                       <MessageCircle className="h-5 w-5" />
                     </span>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-mono text-xs text-primary uppercase">
                         WhatsApp
                       </p>
-                      <p className="mt-0.5 text-base font-semibold text-foreground">
+                      <p className="mt-0.5 truncate text-sm font-semibold text-foreground sm:text-base">
                         {CREATOR_PROFILE.contact.whatsappDisplay}
                       </p>
                     </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
+                  <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
                 </a>
               </FadeIn>
 
@@ -306,44 +313,44 @@ export function CollaborationAndContactSection() {
                   href={CREATOR_PROFILE.contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between rounded-2xl border border-primary/25 bg-card p-5 shadow-xs transition-all hover:border-primary hover:bg-primary/5"
+                  className="group flex min-h-[76px] items-center justify-between rounded-2xl border border-primary/25 bg-card p-4 shadow-xs transition-all hover:border-primary hover:bg-primary/5 sm:p-5"
                 >
-                  <div className="flex items-center gap-4">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-primary/35 bg-primary/15 text-primary">
+                  <div className="flex items-center gap-3.5 sm:gap-4">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/35 bg-primary/15 text-primary sm:h-12 sm:w-12">
                       <InstagramIcon className="h-5 w-5" />
                     </span>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-mono text-xs text-primary uppercase">
-                        Instagram · 18K+ Followers
+                        Instagram · 18K+
                       </p>
-                      <p className="mt-0.5 text-base font-semibold text-foreground">
+                      <p className="mt-0.5 truncate text-sm font-semibold text-foreground sm:text-base">
                         {CREATOR_PROFILE.handle}
                       </p>
                     </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
+                  <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
                 </a>
               </FadeIn>
 
               <FadeIn delay={0.1}>
                 <a
                   href={CREATOR_PROFILE.contact.emailUrl}
-                  className="group flex items-center justify-between rounded-2xl border border-primary/25 bg-card p-5 shadow-xs transition-all hover:border-primary hover:bg-primary/5"
+                  className="group flex min-h-[76px] items-center justify-between rounded-2xl border border-primary/25 bg-card p-4 shadow-xs transition-all hover:border-primary hover:bg-primary/5 sm:p-5"
                 >
-                  <div className="flex items-center gap-4">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-primary/35 bg-primary/15 text-primary">
+                  <div className="flex items-center gap-3.5 sm:gap-4">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/35 bg-primary/15 text-primary sm:h-12 sm:w-12">
                       <Mail className="h-5 w-5" />
                     </span>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-mono text-xs text-primary uppercase">
                         Email
                       </p>
-                      <p className="mt-0.5 text-base font-semibold text-foreground">
+                      <p className="mt-0.5 truncate text-sm font-semibold text-foreground sm:text-base">
                         {CREATOR_PROFILE.contact.email}
                       </p>
                     </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
+                  <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
                 </a>
               </FadeIn>
 
@@ -352,22 +359,22 @@ export function CollaborationAndContactSection() {
                   href={CREATOR_PROFILE.contact.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between rounded-2xl border border-primary/25 bg-card p-5 shadow-xs transition-all hover:border-primary hover:bg-primary/5"
+                  className="group flex min-h-[76px] items-center justify-between rounded-2xl border border-primary/25 bg-card p-4 shadow-xs transition-all hover:border-primary hover:bg-primary/5 sm:p-5"
                 >
-                  <div className="flex items-center gap-4">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-primary/35 bg-primary/15 text-primary">
+                  <div className="flex items-center gap-3.5 sm:gap-4">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/35 bg-primary/15 text-primary sm:h-12 sm:w-12">
                       <FacebookIcon className="h-5 w-5" />
                     </span>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-mono text-xs text-primary uppercase">
                         Facebook
                       </p>
-                      <p className="mt-0.5 text-base font-semibold text-foreground">
+                      <p className="mt-0.5 truncate text-sm font-semibold text-foreground sm:text-base">
                         Jay Shinde Official
                       </p>
                     </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
+                  <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
                 </a>
               </FadeIn>
             </div>
@@ -376,7 +383,7 @@ export function CollaborationAndContactSection() {
             <div className="lg:col-span-7">
               <FadeIn delay={0.08}>
                 <Card className="border-primary/25 bg-card shadow-xs">
-                  <CardContent className="p-6 sm:p-8">
+                  <CardContent className="p-5 sm:p-8">
                     {submittedData ? (
                       <div className="space-y-5 py-6 text-center">
                         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-primary/40 bg-primary/15 text-primary">
@@ -393,14 +400,14 @@ export function CollaborationAndContactSection() {
                           </p>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-center gap-3">
+                        <div className="flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
                           <a
                             href={buildWhatsAppInquiryUrl(submittedData)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className={cn(
                               buttonVariants({ size: "lg" }),
-                              "rounded-full bg-gradient-to-r from-[#f0d170] to-[#d4af37] px-6 font-semibold text-black"
+                              "min-h-[48px] w-full justify-center rounded-full bg-gradient-to-r from-[#f0d170] to-[#d4af37] px-6 font-semibold text-black sm:w-auto"
                             )}
                           >
                             <MessageCircle className="mr-2 h-4 w-4" />
@@ -411,7 +418,7 @@ export function CollaborationAndContactSection() {
                             href={buildEmailInquiryUrl(submittedData)}
                             className={cn(
                               buttonVariants({ variant: "outline", size: "lg" }),
-                              "rounded-full border-primary/40 px-6 text-foreground hover:border-primary"
+                              "min-h-[48px] w-full justify-center rounded-full border-primary/40 px-6 text-foreground hover:border-primary sm:w-auto"
                             )}
                           >
                             <Mail className="mr-2 h-4 w-4" />
@@ -430,8 +437,8 @@ export function CollaborationAndContactSection() {
                         </Button>
                       </div>
                     ) : (
-                      <form onSubmit={handleSubmit} className="space-y-5">
-                        <div className="grid gap-5 sm:grid-cols-2">
+                      <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+                        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
                           <div className="space-y-2">
                             <Label htmlFor="contact-name">Name *</Label>
                             <Input
@@ -442,7 +449,7 @@ export function CollaborationAndContactSection() {
                               onChange={(e) =>
                                 setForm({ ...form, name: e.target.value })
                               }
-                              className="h-10 border-primary/25 bg-background/70"
+                              className="h-11 border-primary/25 bg-background/70 text-base sm:h-10 sm:text-sm"
                             />
                           </div>
 
@@ -457,12 +464,12 @@ export function CollaborationAndContactSection() {
                               onChange={(e) =>
                                 setForm({ ...form, email: e.target.value })
                               }
-                              className="h-10 border-primary/25 bg-background/70"
+                              className="h-11 border-primary/25 bg-background/70 text-base sm:h-10 sm:text-sm"
                             />
                           </div>
                         </div>
 
-                        <div className="grid gap-5 sm:grid-cols-2">
+                        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
                           <div className="space-y-2">
                             <Label htmlFor="contact-phone">
                               Phone Number *
@@ -476,7 +483,7 @@ export function CollaborationAndContactSection() {
                               onChange={(e) =>
                                 setForm({ ...form, phone: e.target.value })
                               }
-                              className="h-10 border-primary/25 bg-background/70"
+                              className="h-11 border-primary/25 bg-background/70 text-base sm:h-10 sm:text-sm"
                             />
                           </div>
 
@@ -494,7 +501,7 @@ export function CollaborationAndContactSection() {
                                   businessName: e.target.value,
                                 })
                               }
-                              className="h-10 border-primary/25 bg-background/70"
+                              className="h-11 border-primary/25 bg-background/70 text-base sm:h-10 sm:text-sm"
                             />
                           </div>
                         </div>
@@ -511,7 +518,7 @@ export function CollaborationAndContactSection() {
                           >
                             <SelectTrigger
                               id="contact-service"
-                              className="h-10 w-full border-primary/25 bg-background/70"
+                              className="h-11 w-full border-primary/25 bg-background/70 text-base sm:h-10 sm:text-sm"
                             >
                               <SelectValue placeholder="Select a service..." />
                             </SelectTrigger>
@@ -533,12 +540,12 @@ export function CollaborationAndContactSection() {
                             id="contact-details"
                             required
                             rows={4}
-                            placeholder="Tell Jay about your brand, shoot location, deliverables, or campaign goals..."
+                            placeholder="Tell Jay about your brand, video shoot, portfolio website, or campaign goals..."
                             value={form.details}
                             onChange={(e) =>
                               setForm({ ...form, details: e.target.value })
                             }
-                            className="border-primary/25 bg-background/70"
+                            className="border-primary/25 bg-background/70 text-base sm:text-sm"
                           />
                         </div>
 

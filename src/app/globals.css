@@ -118,7 +118,7 @@
   color: transparent;
 }
 
-/* Subtle architectural dot grain */
+/* Architectural dot grain */
 .cinema-grain {
   background-image: radial-gradient(rgba(181, 137, 27, 0.14) 1px, transparent 0);
   background-size: 24px 24px;
@@ -127,6 +127,15 @@
 .dark .cinema-grain {
   background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
   background-size: 24px 24px;
+}
+
+/* Hide horizontal scrollbar on mobile filter rails while preserving touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Lenis smooth scroll base styles */
